@@ -82,7 +82,7 @@ const useStyles = makeStyles((theme) => ({
     },
 }));
 
-const Navbar = ({ isHome }) => {
+const Navbar = ({ isHome, reduceMotion }) => {
     const matches = useMediaQuery('(min-width:768px)');
     const classes = useStyles();
     const location = useLocation();
@@ -109,21 +109,13 @@ const Navbar = ({ isHome }) => {
 
     useEffect(() => {
         if (location.hash) {
-            if (
-                configs.navLinks
-                    .map((navLink) => {
-                        return navLink.url.substring(1);
-                    })
-                    .includes(location.hash)
-            ) {
-                document
-                    .getElementById(location.hash.substring(1))
-                    .scrollIntoView({ behavior: 'smooth' });
-            } else {
-                window.location.hash = '';
-            }
+            document
+                .getElementById(location.hash.slice(1))
+                ?.scrollIntoView({
+                    behavior: reduceMotion ? 'instant' : 'smooth',
+                });
         }
-    }, [isMounted, location.hash]);
+    }, [isMounted, location.hash, reduceMotion]);
 
     const handleLogo = () => {
         window.location = handleLocation(window.location.href.split('#')[0]);
@@ -201,7 +193,7 @@ const Navbar = ({ isHome }) => {
                                                         }
                                                     >
                                                         <Link
-                                                            smooth
+                                                            smooth={!reduceMotion}
                                                             to={url}
                                                             className={
                                                                 classes.link
@@ -270,7 +262,7 @@ const Navbar = ({ isHome }) => {
                                 </nav>
                             </Grid>
                         ) : (
-                            <Menu />
+                            <Menu reduceMotion={reduceMotion} />
                         )}
                     </Grid>
                 </div>

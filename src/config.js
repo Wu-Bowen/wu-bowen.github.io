@@ -25,12 +25,12 @@ const configs = {
     ],
     navLinks: [
         {
-            name: 'About',
-            url: '/#about',
-        },
-        {
             name: 'Experience',
             url: '/#experience',
+        },
+        {
+            name: 'About',
+            url: '/#about',
         },
         {
             name: 'Work',

@@ -49,3 +49,18 @@
     opacity: 0;
     transition: opacity 300ms cubic-bezier(0.645, 0.045, 0.355, 1);
 }
+
+@media (prefers-reduced-motion: reduce) {
+    .fadeup-enter,
+    .fadeup-enter-active,
+    .fadedown-enter,
+    .fadedown-enter-active,
+    .fade-enter,
+    .fade-enter-active,
+    .fade-exit,
+    .fade-exit-active {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}

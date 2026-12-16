@@ -4,7 +4,6 @@ import projectData from './../data/projectData';
 import { CSSTransition, TransitionGroup } from 'react-transition-group';
 import sr from './../../utils/sr';
 import configs from './../../config';
-import { Link } from 'react-router-dom';
 import Icon from './../Icons/Icons';
 import './../../styles/transitions.css';
 
@@ -22,28 +21,6 @@ const useStyles = makeStyles((theme) => ({
         fontSize: 'clamp(26px,5vw,32px)',
         whiteSpace: 'nowrap',
         color: theme.palette.secondary.main,
-    },
-    archiveLink: {
-        display: 'inline-block',
-        textDecoration: 'none',
-        textDecorationSkipInk: 'auto',
-        color: theme.palette.primary.textColor,
-        position: 'relative',
-        transition: 'all 0.25s cubic-bezier(0.645,0.045,0.355,1)',
-        fontFamily: theme.fontSecondary,
-        fontSize: '14px',
-        margin: '0px auto 0px auto',
-        '&::after': {
-            content: '""',
-            width: '0px',
-            height: '2px',
-            display: 'block',
-            background: theme.palette.primary.textColorLower,
-            transition: '300ms',
-        },
-        '&:hover::after': {
-            width: '100%',
-        },
     },
     projectsGrid: {
         listStyle: 'none',
@@ -197,12 +174,10 @@ const Projects = () => {
     const [showMore, setShowMore] = useState(false);
     const classes = useStyles();
     const revealTitle = useRef(null);
-    const revealArchiveLink = useRef(null);
     const revealProjects = useRef([]);
 
     useEffect(() => {
         sr.reveal(revealTitle.current, configs.srConfig());
-        sr.reveal(revealArchiveLink.current, configs.srConfig());
         revealProjects.current.forEach((ref, i) =>
             sr.reveal(ref, configs.srConfig(i * 100))
         );
@@ -218,21 +193,10 @@ const Projects = () => {
     };
 
     return (
-        <div
-            className={classes.projectsContainer}
-            id="projects"
-            ref={revealTitle}
-        >
+        <div className={classes.projectsContainer} id="more-projects">
             <h2 ref={revealTitle} className={classes.h2}>
                 Other Noteworthy Projects
             </h2>
-            <Link
-                ref={revealArchiveLink}
-                to="/archive"
-                className={classes.archiveLink}
-            >
-                view my project timeline
-            </Link>
             <ul className={classes.projectsGrid}>
                 <TransitionGroup component={null}>
                     {projectsToShow?.map((project, i) => {

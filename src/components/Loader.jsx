@@ -1,5 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
-import { Helmet } from 'react-helmet';
+import React, { useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
 import anime from 'animejs';
 import styled from 'styled-components';
@@ -15,19 +14,14 @@ const StyledLoader = styled.div`
     right: 0;
     width: 100%;
     height: 100%;
-    text-content: center;
-    display: table;
+    display: grid;
+    place-items: center;
     background-color: ${blueGrey[900]};
     .logo-wrapper {
-        max-width: 200px;
-        display: table-cell;
-        vertical-align: middle;
-        text-align: center;
-        opacity: ${(props) => (props.isMounted ? 1 : 0)};
+        width: clamp(100px, 16vw, 180px);
         svg {
-            text-align: center;
-            width: 15%;
-            height: 100%;
+            display: block;
+            width: 100%;
             fill: none;
             user-select: none;
             #E {
@@ -38,53 +32,48 @@ const StyledLoader = styled.div`
 `;
 
 const Loader = ({ finishLoading }) => {
-    const [isMounted, setIsMounted] = useState(false);
+    const logoRef = useRef(null);
 
-    const animate = useCallback(() => {
+    useEffect(() => {
+        const logo = logoRef.current;
+        // Bound the wait if the animation frame loop is interrupted.
+        const fallback = setTimeout(finishLoading, 1400);
         const loader = anime.timeline({
-            complete: () => finishLoading(),
+            complete: finishLoading,
         });
 
         loader
             .add({
-                targets: '#logo path',
-                delay: 300,
-                duration: 1500,
+                targets: logo.querySelector('path'),
+                duration: 550,
                 easing: 'easeInOutQuart',
                 strokeDashoffset: [anime.setDashoffset, 0],
             })
+            .add(
+                {
+                    targets: logo.querySelector('#E'),
+                    duration: 320,
+                    easing: 'easeOutCubic',
+                    opacity: [0, 1],
+                },
+                '-=120'
+            )
             .add({
-                targets: '#logo #E',
-                duration: 700,
-                easing: 'easeInOutQuart',
-                opacity: 1,
-            })
-            .add({
-                targets: '#logo',
-                delay: 500,
-                duration: 300,
-                easing: 'easeInOutQuart',
-                opacity: 0,
-                scale: 0.1,
-            })
-            .add({
-                targets: '.loader',
-                duration: 200,
-                easing: 'easeInOutQuart',
+                targets: logo,
+                duration: 230,
+                easing: 'easeInCubic',
+                opacity: [1, 0],
+                scale: [1, 0.92],
             });
+        return () => {
+            clearTimeout(fallback);
+            loader.pause();
+        };
     }, [finishLoading]);
 
-    useEffect(() => {
-        const timeout = setTimeout(() => setIsMounted(true), 10);
-        animate();
-        return () => clearTimeout(timeout);
-    }, [animate]);
-
     return (
-        <StyledLoader className="loader" isMounted={isMounted}>
-            <Helmet bodyAttributes={{ class: `hidden` }} />
-
-            <div className="logo-wrapper">
+        <StyledLoader aria-hidden="true">
+            <div className="logo-wrapper" ref={logoRef}>
                 <IconLoader />
             </div>
         </StyledLoader>

@@ -206,7 +206,7 @@ const useStyles = makeStyles((theme) => ({
         width: 'max-content',
     },
 }));
-const Menu = () => {
+const Menu = ({ reduceMotion }) => {
     const classes = useStyles();
     const [menuOpen, setMenuOpen] = useState(false);
 
@@ -327,7 +327,7 @@ const Menu = () => {
                             configs.navLinks.map(({ url, name }, i) => (
                                 <Link
                                     key={i}
-                                    smooth
+                                    smooth={!reduceMotion}
                                     to={url}
                                     className={classes.link}
                                     onClick={() => setMenuOpen(false)}

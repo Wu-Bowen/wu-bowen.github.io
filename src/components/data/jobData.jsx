@@ -3,12 +3,39 @@ import React from 'react';
 const jobData = {
     companies: [
         {
+            startDate: '08--2026',
+            companyName: 'GitHub',
+            url: 'https://github.com/',
+            title: 'Software Engineer',
+            location: 'Chicago, IL',
+            range: 'August 2026 - present',
+            roleDescription: [
+                <>
+                    Automated parts of regional provisioning for{' '}
+                    <a
+                        href="https://github.com/enterprise/data-residency"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        style={{
+                            color: '#77ddaa',
+                            textDecoration: 'none',
+                            borderBottom: '1px solid #77ddaa',
+                        }}
+                    >
+                        GitHub Enterprise Cloud with data residency
+                    </a>
+                    , shortening setup for new regions.
+                </>,
+                'Built load-testing capabilities to assess regional capacity, find infrastructure bottlenecks, and inform scaling decisions.',
+            ],
+        },
+        {
             startDate: '12--2021',
             companyName: 'Microsoft',
             url: 'https://www.microsoft.com/en-us/',
             title: 'Software Engineer',
             location: 'Redmond, WA',
-            range: 'December 2021 - present',
+            range: 'December 2021 - August 2026',
             roleDescription: [
                 <>Led end-to-end development on the <a href="https://learn.microsoft.com/en-us/azure/logic-apps/workflow-assistant-standard" target="_blank" rel="noopener noreferrer" style={{color: '#77ddaa', textDecoration: 'none', borderBottom: '1px solid #77ddaa'}}>Workflow Assistant</a>, an AI-powered chatbot to assist workflow creation</>,
                 <>Built <a href="https://learn.microsoft.com/en-us/azure/logic-apps/create-autonomous-agent-workflows?tabs=standard" target="_blank" rel="noopener noreferrer" style={{color: '#77ddaa', textDecoration: 'none', borderBottom: '1px solid #77ddaa'}}>agentic capabilities</a> including autonomous agent workflows to enable intelligent automation</>,

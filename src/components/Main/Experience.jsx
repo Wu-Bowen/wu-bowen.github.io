@@ -4,7 +4,6 @@ import jobData from './../data/jobData';
 import { KEY_CODES } from './../../utils';
 import { useMediaQuery } from '@mui/material/';
 
-// import { srConfig } from '@config';
 import sr from './../../utils/sr';
 import configs from './../../config';
 
@@ -48,7 +47,7 @@ const useStyles = makeStyles((theme) => ({
         '&::before': {
             position: 'relative',
             top: '4px',
-            content: '"02."',
+            content: '"01."',
             marginRight: '10px',
             color: theme.palette.primary.textColor,
             fontFamily: theme.fontSecondary,
@@ -88,7 +87,12 @@ const useStyles = makeStyles((theme) => ({
         fontSize: '13px',
         textAlign: 'left',
         whiteSpace: 'nowrap',
-        '@media (max-width:856x)': {
+        cursor: 'pointer',
+        color: theme.palette.secondary.textColor,
+        '&[aria-selected="true"]': {
+            color: theme.palette.primary.textColor,
+        },
+        '@media (max-width:856px)': {
             padding: '0 15px 2px',
         },
         '@media (max-width:768px)': {
@@ -102,9 +106,12 @@ const useStyles = makeStyles((theme) => ({
             borderBottom: '2px solid rgba(204, 214, 246, .15)',
             textAlign: 'center',
         },
-        '&:hover, &:focus': {
+        '&:hover, &:focus-visible': {
             backgroundColor: theme.palette.secondary.mainLowest,
-            outline: 'none',
+        },
+        '&:focus-visible': {
+            outline: `2px solid ${theme.palette.primary.textColor}`,
+            outlineOffset: '-2px',
         },
     },
     activeTab: {
@@ -144,7 +151,10 @@ const useStyles = makeStyles((theme) => ({
         height: 'auto',
         padding: '10px 5px',
         minHeight: '380px',
-        // display: 'block',
+        '@media (max-width:768px)': {
+            minHeight: 0,
+            boxSizing: 'border-box',
+        },
     },
     h3: {
         marginBottom: '2px',
@@ -192,52 +202,45 @@ const useStyles = makeStyles((theme) => ({
     },
 }));
 const Experience = () => {
-    const matches = useMediaQuery('(max-width:768px)');
+    const horizontal = useMediaQuery('(max-width:768px)');
     const classes = useStyles();
     const [currentTab, setCurrentTab] = useState(0);
-    const [focusedTab, setFocusedTab] = useState(null);
     const tabs = useRef([]);
     const revealContainer = useRef(null);
 
-    const onKeyDown = (e) => {
-        switch (e.key) {
-            case KEY_CODES.ARROW_UP: {
-                e.preventDefault();
-                setFocusedTab(focusedTab - 1);
+    const onTabKeyDown = (event, index) => {
+        const count = jobData.companies.length;
+        const previousKey = horizontal
+            ? KEY_CODES.ARROW_LEFT
+            : KEY_CODES.ARROW_UP;
+        const nextKey = horizontal ? KEY_CODES.ARROW_RIGHT : KEY_CODES.ARROW_DOWN;
+        let nextTab;
+
+        switch (event.key) {
+            case previousKey:
+                nextTab = (index - 1 + count) % count;
                 break;
-            }
-            case KEY_CODES.ARROW_DOWN: {
-                e.preventDefault();
-                setFocusedTab(focusedTab + 1);
+            case nextKey:
+                nextTab = (index + 1) % count;
                 break;
-            }
-            case KEY_CODES.ENTER: {
-                setCurrentTab(focusedTab);
+            case 'Home':
+                nextTab = 0;
                 break;
-                // setCurrentTab(focusedTab)
-            }
-            default: {
+            case 'End':
+                nextTab = count - 1;
                 break;
-            }
+            default:
+                return;
         }
+
+        event.preventDefault();
+        setCurrentTab(nextTab);
+        tabs.current[nextTab]?.focus();
     };
 
     useEffect(() => {
         sr.reveal(revealContainer.current, configs.srConfig());
     }, []);
-
-    useEffect(() => {
-        if (tabs.current[focusedTab]) {
-            tabs.current[focusedTab].focus();
-            return;
-        }
-        if (focusedTab >= tabs.current.length) {
-            setFocusedTab(0);
-        }
-        if (focusedTab < 0) {
-            setFocusedTab(tabs.current.length - 1);
-        }
-    }, [focusedTab]);
 
     return (
         <div
@@ -251,9 +254,7 @@ const Experience = () => {
                     className={classes.tabList}
                     role="tablist"
                     aria-label="Job tabs"
-                    onKeyDown={(e) => {
-                        onKeyDown(e);
-                    }}
+                    aria-orientation={horizontal ? 'horizontal' : 'vertical'}
                 >
                     {jobData?.companies &&
                         jobData.companies.map((company, i) => {
@@ -261,25 +262,16 @@ const Experience = () => {
                                 <button
                                     key={i}
                                     className={classes.tabButton}
-                                    style={
-                                        currentTab === i
-                                            ? {
-                                                  color: '#77ddaa',
-                                                  cursor: 'pointer',
-                                              }
-                                            : {
-                                                  color: '#8892b0',
-                                                  cursor: 'pointer',
-                                              }
-                                    }
+                                    type="button"
                                     onClick={() => {
                                         setCurrentTab(i);
                                     }}
+                                    onKeyDown={(event) => onTabKeyDown(event, i)}
                                     ref={(el) => (tabs.current[i] = el)}
                                     id={`tab-${i}`}
                                     role="tab"
-                                    tabIndex={currentTab === i ? '0' : '-1'}
-                                    aria-selected={currentTab === i ? '0' : '1'}
+                                    tabIndex={currentTab === i ? 0 : -1}
+                                    aria-selected={currentTab === i}
                                     aria-controls={`panel-${i}`}
                                 >
                                     <span> {company.companyName} </span>
@@ -289,7 +281,7 @@ const Experience = () => {
                     <div
                         className={classes.activeTab}
                         style={
-                            matches
+                            horizontal
                                 ? {
                                       transform: `translateX(${
                                           currentTab * 120
@@ -313,7 +305,7 @@ const Experience = () => {
                                     className={classes.tabPanel}
                                     id={`panel-${i}`}
                                     role="tabpanel"
-                                    tabIndex={currentTab === i ? '0' : '-1'}
+                                    tabIndex={currentTab === i ? 0 : -1}
                                     aria-labelledby={`tab-${i}`}
                                     aria-hidden={currentTab !== i}
                                     hidden={currentTab !== i}

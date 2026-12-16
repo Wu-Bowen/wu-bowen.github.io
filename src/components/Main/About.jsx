@@ -1,6 +1,5 @@
 import React, { useEffect, useRef } from 'react';
 import makeStyles from '@mui/styles/makeStyles';
-import profileImage from './../../files/profileImage.jpg';
 
 import sr from './../../utils/sr';
 import configs from './../../config';
@@ -25,7 +24,7 @@ const useStyles = makeStyles((theme) => ({
         '&::before': {
             position: 'relative',
             top: '4px',
-            content: '"01."',
+            content: '"02."',
             marginRight: '10px',
             color: theme.palette.primary.textColor,
             fontFamily: theme.fontSecondary,
@@ -55,23 +54,6 @@ const useStyles = makeStyles((theme) => ({
         marginInlineStart: '0px',
         marginInlineEnd: '0px',
         color: theme.palette.secondary.textColor,
-    },
-    anchor: {
-        display: 'inline-block',
-        textDecoration: 'none',
-        textDecorationColor: 'transparent',
-        color: theme.palette.primary.textColor,
-        '&::after': {
-            content: '""',
-            width: '0px',
-            height: '2px',
-            display: 'block',
-            background: theme.palette.primary.textColorLower,
-            transition: '300ms',
-        },
-        '&:hover::after': {
-            width: '100%',
-        },
     },
     list: {
         display: 'grid',
@@ -170,7 +152,7 @@ const About = () => {
         sr.reveal(revealContainer.current, configs.srConfig());
     }, []);
 
-    const skills = ['JavaScript (ES6+)', 'React', 'Redux', 'Node', 'FluentUI'];
+    const skills = ['TypeScript', 'React', 'Node.js', 'Python', 'SQL'];
 
     return (
         <div>
@@ -185,72 +167,21 @@ const About = () => {
                     <div className={classes.innerText}>
                         <div>
                             <p className={classes.p}>
-                                Hello! I'm Eric and welcome to my website. I've
-                                always enjoyed creating things, so naturally I
-                                branched into something I had spent hours on:
-                                computers. I was simply amazed by how some lines
-                                on a page could transition to an interactive,
-                                useful interface; this fascination was how I
-                                ended up in CS and continued my coding journey.
-                                Now that I have graduated from New York
-                                University (December 2020), I hope to follow my
-                                passions in game development and web application
-                                development.
+                                I got into computer science at NYU because I
+                                liked turning a few lines of code into something
+                                people could interact with. That took me from
+                                building web apps to working on the cloud
+                                infrastructure behind them.
                             </p>
 
                             <p className={classes.p}>
-                                Fast-forward to today, and I've had the
-                                privilege of working at{' '}
-                                <a
-                                    className={classes.anchor}
-                                    href="https://www.chinaunicomglobal.com/us/"
-                                    rel="noopener noreferrer"
-                                    target="_blank"
-                                >
-                                    a telecom company
-                                </a>
-                                ,{' '}
-                                <a
-                                    className={classes.anchor}
-                                    href="https://www.pfizer.com/"
-                                    rel="noopener noreferrer"
-                                    target="_blank"
-                                >
-                                    a pharmaceutical giant
-                                </a>
-                                , and{' '}
-                                <a
-                                    className={classes.anchor}
-                                    href="https://about.bankofamerica.com/en"
-                                    rel="noopener noreferrer"
-                                    target="_blank"
-                                >
-                                    a global bank
-                                </a>
-                                . Most recently, I can be found at{' '}
-                                <a
-                                    className={classes.anchor}
-                                    href="https://www.microsoft.com/en-us/"
-                                    rel="noopener noreferrer"
-                                    target="_blank"
-                                >
-                                    Microsoft
-                                </a>
-                                , where I've been working on the{' '}
-                                <a
-                                    className={classes.anchor}
-                                    href="https://azure.microsoft.com/en-us/services/logic-apps/#overview"
-                                    rel="noopener noreferrer"
-                                    target="_blank"
-                                >
-                                    Logic Apps
-                                </a>{' '}
-                                team.
+                                Outside of work, I like building games and
+                                experimenting with tools for learning and
+                                collaboration.
                             </p>
 
                             <p className={classes.p}>
-                                Here are a few technologies I've been working
-                                with recently:
+                                A few technologies I've built with:
                             </p>
                         </div>
 
@@ -267,9 +198,9 @@ const About = () => {
                     <div className={classes.imageWrapper}>
                         <img
                             className={classes.image}
-                            src={profileImage}
+                            src="/profileImage.jpg"
                             width={'100%'}
-                            alt="Headshot"
+                            alt="Portrait of Eric Wu"
                         />
                     </div>
                 </div>

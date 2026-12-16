@@ -19,8 +19,8 @@ const Home = ({ children }) => {
             }}
         >
             <Intro />
-            <About />
             <Experience />
+            <About />
             <Work />
             <Projects />
             <Contact />

@@ -181,6 +181,21 @@ const projectData = {
             external: 'https://wu-bowen.github.io/CSS_Animations/',
             github: 'https://github.com/Wu-Bowen/CSS_Animations',
         },
+        {
+            name: 'MovieDB',
+            description: 'Browse movies, ratings, cast, and trailers.',
+            stack: ['JavaScript', 'React', 'CSS'],
+            external: 'https://wu-bowen.github.io/movieDb/',
+            github: 'https://github.com/Wu-Bowen/movieDb',
+        },
+        {
+            name: 'Mystic Village Apartments',
+            description:
+                'A responsive site for prospective residents to browse property information and amenities and get in touch.',
+            stack: ['JavaScript', 'React', 'Redux', 'FluentUI', 'Node'],
+            external: 'https://mysticvillageapartments.com/',
+            github: 'https://github.com/Wu-Bowen/mystic_village',
+        },
     ],
 };
 

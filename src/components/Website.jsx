@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Box } from '@mui/material';
+import React, { useCallback, useState } from 'react';
+import { Box, useMediaQuery } from '@mui/material';
 import Navbar from './Navbar';
 import Email from './Email';
 import Social from './Social';
@@ -10,11 +10,13 @@ import NotFoundPage from './Pages/404';
 import { Route, Routes } from 'react-router-dom';
 
 const Website = () => {
-    const [isLoading, setIsLoading] = useState(true);
+    const reduceMotion = useMediaQuery('(prefers-reduced-motion: reduce)');
+    const [isLoading, setIsLoading] = useState(!reduceMotion);
+    const finishLoading = useCallback(() => setIsLoading(false), []);
     return (
         <>
-            {isLoading ? (
-                <Loader finishLoading={() => setIsLoading(!isLoading)} />
+            {isLoading && !reduceMotion ? (
+                <Loader finishLoading={finishLoading} />
             ) : (
                 <Box
                     sx={{
@@ -26,7 +28,7 @@ const Website = () => {
                         flexDirection: { xs: 'column', md: 'row' },
                     }}
                 >
-                    <Navbar isHome={true} />
+                    <Navbar isHome={true} reduceMotion={reduceMotion} />
                     <Email isHome={true} />
                     <Social isHome={true} />
                     <div className={'content'}>

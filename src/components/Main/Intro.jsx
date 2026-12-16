@@ -1,9 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import makeStyles from '@mui/styles/makeStyles';
-import { CSSTransition, TransitionGroup } from 'react-transition-group';
+import Pdf from '../../files/resume.pdf';
 import configs from '../../config';
-import { loaderDelay, navDelay } from '../../utils/index';
-import './../../styles/transitions.css';
 
 const useStyles = makeStyles((theme) => ({
     introContainer: {
@@ -11,19 +9,28 @@ const useStyles = makeStyles((theme) => ({
         justifyContent: 'center',
         flexDirection: 'column',
         alignItems: 'flex-start',
-        minHeight: '100vh',
+        minHeight: '100svh',
+        boxSizing: 'border-box',
+        padding: '100px 0 56px',
         margin: '0 auto',
         width: '80vw',
         maxWidth: '1000px',
+        '@media (prefers-reduced-motion: no-preference)': {
+            animation: '$reveal 280ms ease-out both',
+        },
     },
-    h1: {
-        margin: '0 0 20px 4px',
+    '@keyframes reveal': {
+        from: { opacity: 0, transform: 'translateY(12px)' },
+        to: { opacity: 1, transform: 'translateY(0)' },
+    },
+    eyebrow: {
+        margin: '0 0 16px',
         color: theme.palette.primary.textColor,
         fontFamily: theme.fontSecondary,
         fontSize: '20px',
         fontWeight: '400',
     },
-    h2: {
+    name: {
         margin: '0',
         fontSize: '60px',
         color: theme.palette.secondary.main,
@@ -31,12 +38,12 @@ const useStyles = makeStyles((theme) => ({
             fontSize: '50px',
         },
     },
-    h3: {
-        marginTop: '10px',
+    headline: {
+        margin: '10px 0 0',
         fontSize: '60px',
         color: theme.palette.secondary.textColor,
         '@media (max-width:768px)': {
-            fontSize: '50px',
+            fontSize: 'clamp(32px, 7vw, 50px)',
         },
     },
     p: {
@@ -61,78 +68,75 @@ const useStyles = makeStyles((theme) => ({
             width: '100%',
         },
     },
-    emailLink: {
+    actions: {
+        display: 'flex',
+        flexWrap: 'wrap',
+        alignItems: 'center',
+        gap: '12px 20px',
+        marginTop: '32px',
+    },
+    action: {
         display: 'inline-block',
         color: theme.palette.primary.textColor,
         backgroundColor: 'transparent',
         border: '1px solid',
         borderRadius: '4px',
-        padding: '1.25rem 1.75rem',
+        padding: '0.95rem 1.15rem',
         fontSize: '14px',
         fontFamily: theme.fontSecondary,
         lineHeight: 1,
         textDecoration: 'none',
         cursor: 'pointer',
         transition: 'all 0.25s cubic-bezier(0.645,0.045,0.355,1)',
-        marginTop: '50px',
-        '&:hover, &:focus, &:active': {
+        '&:hover, &:focus-visible': {
             backgroundColor: theme.palette.primary.textColorLowest,
-            outline: 'none',
+        },
+    },
+    primaryAction: {
+        color: theme.palette.background,
+        backgroundColor: theme.palette.primary.textColor,
+        borderColor: theme.palette.primary.textColor,
+        '&:hover, &:focus-visible': {
+            color: theme.palette.primary.textColor,
         },
     },
 }));
 
 const Intro = () => {
     const classes = useStyles();
-    const [isMounted, setIsMounted] = useState(false);
-    useEffect(() => {
-        const timeout = setTimeout(() => setIsMounted(true), navDelay);
-        return () => clearTimeout(timeout);
-    }, []);
 
-    const one = <h1 className={classes.h1}>Hello, my name is </h1>;
-    const two = <h2 className={classes.h2}>Eric Wu.</h2>;
-    const three = <h3 className={classes.h3}>I am an app developer.</h3>;
-    const four = (
-        <p className={classes.p}>
-            I'm a recently graduated developer who specializes in designing and
-            developing applications. Currently, I'm a frontend software engineer
-            at{' '}
-            <a
-                className={classes.anchor}
-                href="https://www.microsoft.com/en-us/"
-                rel="noopener noreferrer"
-                target="_blank"
-            >
-                Microsoft{' '}
-            </a>{' '}
-            where I am working on their Azure Logic Apps service.
-        </p>
-    );
-    const five = (
-        <a href={`mailto:${configs.email}`} className={classes.emailLink}>
-            Get In Touch
-        </a>
-    );
-
-    const items = [one, two, three, four, five];
     return (
         <div className={classes.introContainer}>
-            <TransitionGroup component={null}>
-                {isMounted &&
-                    items.map((item, i) => (
-                        <CSSTransition
-                            key={i}
-                            classNames={'fadeup'}
-                            timeout={loaderDelay}
-                        >
-                            <div style={{ transitionDelay: `${i + 1}00ms` }}>
-                                {' '}
-                                {item}
-                            </div>
-                        </CSSTransition>
-                    ))}
-            </TransitionGroup>
+            <p className={classes.eyebrow}>Software engineer at GitHub</p>
+            <h1 className={classes.name}>Eric Wu.</h1>
+            <h2 className={classes.headline}>
+                I build cloud infrastructure and developer tools.
+            </h2>
+            <p className={classes.p}>
+                At GitHub, I work on regional provisioning and capacity testing
+                for GitHub Enterprise Cloud. Before that, I helped build
+                Copilot and the workflow designer for Azure Logic Apps at
+                Microsoft.
+            </p>
+            <div className={classes.actions}>
+                <a
+                    href="#projects"
+                    className={`${classes.action} ${classes.primaryAction}`}
+                >
+                    Explore my work
+                </a>
+                <a
+                    href={Pdf}
+                    className={classes.action}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Résumé
+                </a>
+                <a href={`mailto:${configs.email}`} className={classes.anchor}>
+                    Get in touch
+                </a>
+            </div>
         </div>
     );
 };
