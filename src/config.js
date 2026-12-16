@@ -1,6 +1,5 @@
 const configs = {
-    email: 'ebw289@nyu.edu',
-    secondEmail: 'ericwu692@yahoo.com',
+    email: 'ericuw692@yahoo.com',
     socialMedia: [
         {
             name: 'GitHub',
