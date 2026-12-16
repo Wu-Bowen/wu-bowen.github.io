@@ -115,8 +115,8 @@ const Intro = () => {
             <p className={classes.p}>
                 At GitHub, I work on regional provisioning and capacity testing
                 for GitHub Enterprise Cloud. Before that, I helped build
-                Copilot and the workflow designer for Azure Logic Apps at
-                Microsoft.
+                a workflow assistant and the workflow designer for Azure Logic
+                Apps at Microsoft.
             </p>
             <div className={classes.actions}>
                 <a
